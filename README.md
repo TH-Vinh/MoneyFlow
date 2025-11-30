@@ -1,5 +1,7 @@
 # MoneyFlow - Hệ thống Quản lý Tiêu dùng Cá nhân (SOA Architecture)
 
+Hệ thống quản lý chi tiêu cá nhân được xây dựng theo kiến trúc SOA với Express.js backend và Angular frontend.
+
 ## Kiến trúc Hệ thống
 
 Hệ thống được xây dựng theo kiến trúc SOA (Service-Oriented Architecture) với 3 dịch vụ độc lập:
@@ -14,20 +16,22 @@ Hệ thống được xây dựng theo kiến trúc SOA (Service-Oriented Archit
 
 2. **Expense Service** (Port 3002)
    - CRUD operations cho chi tiêu
-   - Thống kê và báo cáo
+   - Thống kê và báo cáo theo tháng
    - Phân loại chi tiêu
 
 3. **User Service** (Port 3003)
    - Quản lý thông tin người dùng
    - Cập nhật profile
-   - Quản lý cài đặt
+   - Quản lý cài đặt (tiền tệ, ngôn ngữ, ngân sách)
 
 ### Frontend (Angular)
 
 - Angular application với routing
 - JWT authentication
 - Giao tiếp với các backend services
-- UI/UX hiện đại
+- UI/UX hiện đại, responsive
+- Thống kê chi tiêu theo tháng với biểu đồ
+- Quản lý ngân sách hàng tháng
 
 ## Cấu trúc Dự án
 
@@ -39,7 +43,8 @@ MoneyFlow/
 │   └── user-service/          # User Management Service
 ├── frontend/                   # Angular Application
 ├── api-gateway/                # API Gateway (optional)
-└── README.md
+├── mongodb-import/             # Demo data và scripts import
+└── docker-compose.yml          # Docker Compose configuration
 ```
 
 ## Yêu cầu Hệ thống
@@ -51,51 +56,150 @@ MoneyFlow/
 
 ## Cài đặt và Chạy
 
-### Cách 1: Chạy thủ công
+### 1. Clone repository
 
-#### 1. Cài đặt MongoDB
+```bash
+git clone <repository-url>
+cd MoneyFlow
+```
 
-Đảm bảo MongoDB đang chạy trên `localhost:27017` hoặc cấu hình trong file `.env` của mỗi service.
+### 2. Cài đặt MongoDB
 
-#### 2. Cài đặt Backend Services
+Đảm bảo MongoDB đang chạy trên `localhost:27017` hoặc sử dụng Docker:
 
-Mỗi service có thể chạy độc lập:
+```bash
+docker run -d -p 27017:27017 --name mongodb mongo:latest
+```
+
+### 3. Cài đặt Backend Services
+
+Mỗi service cần cài đặt dependencies:
 
 ```bash
 # Authentication Service
 cd services/auth-service
 npm install
-# Tạo file .env với các biến môi trường (xem .env.example)
+
+# Expense Service
+cd ../expense-service
+npm install
+
+# User Service
+cd ../user-service
+npm install
+
+# API Gateway (optional)
+cd ../../api-gateway
+npm install
+```
+
+### 4. Cấu hình Environment Variables
+
+Tạo file `.env` trong mỗi service (hoặc copy từ `.env.example` nếu có):
+
+**services/auth-service/.env:**
+```env
+PORT=3001
+JWT_SECRET=your-secret-key-change-in-production
+JWT_EXPIRES_IN=24h
+MONGODB_URI=mongodb://localhost:27017/moneyflow_auth
+```
+
+**services/expense-service/.env:**
+```env
+PORT=3002
+JWT_SECRET=your-secret-key-change-in-production
+MONGODB_URI=mongodb://localhost:27017/moneyflow_expenses
+```
+
+**services/user-service/.env:**
+```env
+PORT=3003
+JWT_SECRET=your-secret-key-change-in-production
+MONGODB_URI=mongodb://localhost:27017/moneyflow_users
+```
+
+**Lưu ý:** Tất cả services phải dùng cùng `JWT_SECRET` để xác thực token.
+
+### 5. Chạy Backend Services
+
+Sử dụng script có sẵn:
+
+**Windows:**
+```powershell
+.\start-services.ps1
+```
+
+**Linux/Mac:**
+```bash
+chmod +x start-services.sh
+./start-services.sh
+```
+
+Hoặc chạy thủ công từng service trong terminal riêng:
+
+```bash
+# Terminal 1 - Auth Service
+cd services/auth-service
 npm start
 
-# Expense Service (terminal mới)
+# Terminal 2 - Expense Service
 cd services/expense-service
-npm install
 npm start
 
-# User Service (terminal mới)
+# Terminal 3 - User Service
 cd services/user-service
-npm install
 npm start
 
-# API Gateway (terminal mới, optional)
+# Terminal 4 - API Gateway (optional)
 cd api-gateway
-npm install
 npm start
 ```
 
-#### 3. Cài đặt Frontend
+### 6. Cài đặt và Chạy Frontend
 
 ```bash
 cd frontend
 npm install
 ng serve
-# Hoặc: npm start
 ```
 
 Frontend sẽ chạy tại `http://localhost:4200`
 
-### Cách 2: Sử dụng Docker (Khuyến nghị)
+### 7. Import Demo Data (Tùy chọn)
+
+Để import dữ liệu demo vào MongoDB:
+
+**Windows:**
+```powershell
+cd mongodb-import
+.\import-all.ps1
+```
+
+**Linux/Mac:**
+```bash
+cd mongodb-import
+chmod +x import-all.sh
+./import-all.sh
+```
+
+Hoặc sử dụng seed scripts:
+
+```bash
+# Seed Auth Service
+cd services/auth-service
+npm run seed
+
+# Seed Expense Service
+cd ../expense-service
+npm run seed
+
+# Seed User Service
+cd ../user-service
+npm run seed
+```
+
+## Sử dụng Docker (Khuyến nghị)
 
 ```bash
 # Chạy tất cả services với Docker Compose
@@ -108,59 +212,38 @@ docker-compose logs -f
 docker-compose down
 ```
 
-### Cấu hình Environment Variables
+## Tính năng
 
-Mỗi service cần file `.env` (có thể copy từ `.env.example`):
-
-**Auth Service:**
-```env
-PORT=3001
-JWT_SECRET=your-secret-key-change-in-production
-JWT_EXPIRES_IN=24h
-MONGODB_URI=mongodb://localhost:27017/moneyflow_auth
-```
-
-**Expense Service:**
-```env
-PORT=3002
-JWT_SECRET=your-secret-key-change-in-production
-MONGODB_URI=mongodb://localhost:27017/moneyflow_expenses
-```
-
-**User Service:**
-```env
-PORT=3003
-JWT_SECRET=your-secret-key-change-in-production
-MONGODB_URI=mongodb://localhost:27017/moneyflow_users
-```
-
-**Lưu ý:** Tất cả services phải dùng cùng `JWT_SECRET` để xác thực token.
-
-## JWT Authentication
-
-Hệ thống sử dụng JWT (JSON Web Tokens) để xác thực:
-- Access tokens được lưu trong localStorage
-- Tokens được gửi trong header `Authorization: Bearer <token>`
-- Mỗi service xác thực token độc lập
+- ✅ Đăng ký/Đăng nhập với JWT
+- ✅ Quản lý chi tiêu (CRUD)
+- ✅ Thống kê chi tiêu theo tháng
+- ✅ Phân loại chi tiêu theo danh mục
+- ✅ Quản lý ngân sách hàng tháng
+- ✅ Cài đặt tiền tệ (VND, USD, EUR)
+- ✅ Cài đặt ngôn ngữ (Tiếng Việt, English)
+- ✅ Dashboard với biểu đồ trực quan
 
 ## API Endpoints
 
 ### Authentication Service (http://localhost:3001)
-- POST /api/auth/register
-- POST /api/auth/login
-- POST /api/auth/verify
+- `POST /api/auth/register` - Đăng ký
+- `POST /api/auth/login` - Đăng nhập
+- `POST /api/auth/verify` - Xác thực token
 
 ### Expense Service (http://localhost:3002)
-- GET /api/expenses
-- POST /api/expenses
-- PUT /api/expenses/:id
-- DELETE /api/expenses/:id
-- GET /api/expenses/stats
+- `GET /api/expenses` - Lấy danh sách chi tiêu
+- `POST /api/expenses` - Tạo chi tiêu mới
+- `GET /api/expenses/:id` - Lấy chi tiêu theo ID
+- `PUT /api/expenses/:id` - Cập nhật chi tiêu
+- `DELETE /api/expenses/:id` - Xóa chi tiêu
+- `GET /api/expenses/stats/summary` - Thống kê tổng quan
+- `GET /api/expenses/stats/monthly?year=2025` - Thống kê theo tháng
 
 ### User Service (http://localhost:3003)
-- GET /api/users/profile
-- PUT /api/users/profile
-- GET /api/users/settings
+- `GET /api/users/profile` - Lấy thông tin profile
+- `PUT /api/users/profile` - Cập nhật profile
+- `GET /api/users/settings` - Lấy cài đặt
+- `PUT /api/users/settings` - Cập nhật cài đặt
 
 ## Công nghệ Sử dụng
 
@@ -169,50 +252,21 @@ Hệ thống sử dụng JWT (JSON Web Tokens) để xác thực:
 - **Authentication**: JWT (jsonwebtoken), bcryptjs
 - **Database**: MongoDB với Mongoose
 - **Communication**: HTTP/REST API
-- **API Gateway**: http-proxy-middleware
 - **Containerization**: Docker, Docker Compose
 
-## Kiến trúc SOA
+## Thư mục mongodb-import
 
-Hệ thống được thiết kế theo nguyên tắc SOA:
+Thư mục `mongodb-import/` chứa:
+- **JSON files**: Dữ liệu demo để import vào MongoDB
+  - `auth-service-users.json` - Users và admin accounts
+  - `expense-service-expenses.json` - Chi tiêu mẫu
+  - `user-service-profiles.json` - Profiles mẫu
+- **Scripts**: Scripts để import dữ liệu
+  - `import-all.ps1` / `import-all.sh` - Import tất cả dữ liệu
+  - `import-simple.ps1` - Import đơn giản (Windows)
+  - `generate-hashed-passwords.js` - Generate hashed passwords
 
-1. **Service Independence**: Mỗi service có thể phát triển, triển khai và scale độc lập
-2. **Loose Coupling**: Services giao tiếp qua REST API
-3. **Service Reusability**: Các service có thể được tái sử dụng
-4. **API Gateway**: Tập trung routing và quản lý requests
-5. **JWT Authentication**: Xác thực tập trung, mỗi service validate token độc lập
-
-## Luồng Xác thực JWT
-
-1. User đăng nhập qua Auth Service → nhận JWT token
-2. Frontend lưu token vào localStorage
-3. Mỗi request từ frontend gửi token trong header `Authorization: Bearer <token>`
-4. Auth Interceptor tự động thêm token vào mọi HTTP request
-5. Mỗi service (Expense, User) validate token độc lập
-6. Nếu token hợp lệ, service xử lý request; nếu không, trả về 401
-
-## Phát triển và Mở rộng
-
-### Thêm Service mới
-
-1. Tạo thư mục service mới trong `services/`
-2. Cài đặt Express và dependencies
-3. Implement JWT middleware để xác thực
-4. Thêm route vào API Gateway (nếu sử dụng)
-5. Cập nhật frontend service để giao tiếp với service mới
-
-### Testing
-
-```bash
-# Test Auth Service
-curl -X POST http://localhost:3001/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123"}'
-
-# Test với token
-curl -X GET http://localhost:3002/api/expenses \
-  -H "Authorization: Bearer <your-token>"
-```
+**Lưu ý:** Thư mục này quan trọng nếu bạn muốn có dữ liệu demo để test. Có thể xóa nếu không cần.
 
 ## Troubleshooting
 
@@ -228,7 +282,10 @@ curl -X GET http://localhost:3002/api/expenses \
 - Đảm bảo CORS đã được enable trong mỗi service
 - Kiểm tra frontend URL trong CORS config
 
+### Frontend không chạy
+- Đảm bảo đã cài đặt Angular CLI: `npm install -g @angular/cli`
+- Kiểm tra `angular.json` có cấu hình đúng
+
 ## License
 
 ISC
-
