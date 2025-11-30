@@ -1,0 +1,152 @@
+[
+  {
+    "userId": "001",
+    "fullName": "Vũ",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Phường Bến Nghé, Quận 1, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 6000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2023-12-20T10:15:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T10:00:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "fullName": "Triền",
+    "phone": "0987654321",
+    "address": "456 Đường Nguyễn Huệ, Phường Đa Kao, Quận 1, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 4500000,
+    "notifications": {
+      "email": true,
+      "push": false
+    },
+    "createdAt": { "$date": "2023-12-15T08:30:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T14:30:00.000Z" }
+  },
+  {
+    "userId": "003",
+    "fullName": "Tuyết",
+    "phone": "0901234567",
+    "address": "789 Đường Võ Văn Tần, Phường 6, Quận 3, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 5000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-05T14:20:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T09:15:00.000Z" }
+  },
+  {
+    "userId": "004",
+    "fullName": "Vinh",
+    "phone": "0923456789",
+    "address": "321 Đường Điện Biên Phủ, Phường 25, Quận Bình Thạnh, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 4000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-10T09:45:00.000Z" },
+    "updatedAt": { "$date": "2024-01-18T11:20:00.000Z" }
+  },
+  {
+    "userId": "005",
+    "fullName": "Thị",
+    "phone": "0934567890",
+    "address": "654 Đường Cách Mạng Tháng 8, Phường 10, Quận 3, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 8000000,
+    "notifications": {
+      "email": false,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-12T16:30:00.000Z" },
+    "updatedAt": { "$date": "2024-01-19T15:45:00.000Z" }
+  },
+  {
+    "userId": "admin-001",
+    "fullName": "Admin Vũ",
+    "phone": "0900000001",
+    "address": "123 Đường Admin, Quận 1, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 10000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2023-12-20T10:15:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T10:00:00.000Z" }
+  },
+  {
+    "userId": "admin-002",
+    "fullName": "Admin Triền",
+    "phone": "0900000002",
+    "address": "456 Đường Admin, Quận 1, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 10000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2023-12-15T08:30:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T14:30:00.000Z" }
+  },
+  {
+    "userId": "admin-003",
+    "fullName": "Admin Tuyết",
+    "phone": "0900000003",
+    "address": "789 Đường Admin, Quận 3, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 10000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-05T14:20:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T09:15:00.000Z" }
+  },
+  {
+    "userId": "admin-004",
+    "fullName": "Admin Vinh",
+    "phone": "0900000004",
+    "address": "321 Đường Admin, Quận Bình Thạnh, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 10000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-10T09:45:00.000Z" },
+    "updatedAt": { "$date": "2024-01-18T11:20:00.000Z" }
+  },
+  {
+    "userId": "admin-005",
+    "fullName": "Admin Thị",
+    "phone": "0900000005",
+    "address": "654 Đường Admin, Quận 3, TP.HCM",
+    "currency": "VND",
+    "language": "vi",
+    "budgetLimit": 10000000,
+    "notifications": {
+      "email": true,
+      "push": true
+    },
+    "createdAt": { "$date": "2024-01-12T16:30:00.000Z" },
+    "updatedAt": { "$date": "2024-01-19T15:45:00.000Z" }
+  }
+]

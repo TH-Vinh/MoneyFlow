@@ -1,0 +1,236 @@
+[
+  {
+    "userId": "001",
+    "amount": 85000,
+    "description": "Bữa trưa tại nhà hàng Phở Bò",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-15T12:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-15T12:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T12:35:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 45000,
+    "description": "Xăng xe máy tại cây xăng Petrolimex",
+    "category": "Giao thông",
+    "date": { "$date": "2024-01-16T08:15:00.000Z" },
+    "createdAt": { "$date": "2024-01-16T08:20:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T08:20:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 350000,
+    "description": "Mua áo sơ mi và quần tây tại Uniqlo",
+    "category": "Mua sắm",
+    "date": { "$date": "2024-01-17T15:45:00.000Z" },
+    "createdAt": { "$date": "2024-01-17T15:50:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T15:50:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 180000,
+    "description": "Xem phim tại CGV Cinemas",
+    "category": "Giải trí",
+    "date": { "$date": "2024-01-18T19:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-18T19:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-18T19:35:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 250000,
+    "description": "Khám sức khỏe định kỳ tại bệnh viện",
+    "category": "Y tế",
+    "date": { "$date": "2024-01-19T09:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-19T09:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-19T09:05:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 120000,
+    "description": "Mua sách lập trình và tài liệu học tập",
+    "category": "Giáo dục",
+    "date": { "$date": "2024-01-20T14:20:00.000Z" },
+    "createdAt": { "$date": "2024-01-20T14:25:00.000Z" },
+    "updatedAt": { "$date": "2024-01-20T14:25:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 320000,
+    "description": "Tiền điện tháng 1/2024",
+    "category": "Hóa đơn",
+    "date": { "$date": "2024-01-21T10:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-21T10:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-21T10:05:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 55000,
+    "description": "Cà phê sáng tại Highlands Coffee",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-22T07:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-22T07:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-22T07:35:00.000Z" }
+  },
+  {
+    "userId": "001",
+    "amount": 280000,
+    "description": "Tiền nước tháng 1/2024",
+    "category": "Hóa đơn",
+    "date": { "$date": "2024-01-22T11:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-22T11:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-22T11:05:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "amount": 95000,
+    "description": "Bữa tối tại nhà hàng Nhật Bản",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-15T19:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-15T19:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T19:05:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "amount": 65000,
+    "description": "Grab đi làm buổi sáng",
+    "category": "Giao thông",
+    "date": { "$date": "2024-01-16T07:45:00.000Z" },
+    "createdAt": { "$date": "2024-01-16T07:50:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T07:50:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "amount": 420000,
+    "description": "Mua giày thể thao Nike tại store",
+    "category": "Mua sắm",
+    "date": { "$date": "2024-01-17T16:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-17T16:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T16:35:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "amount": 150000,
+    "description": "Mua vé xem concert nhạc",
+    "category": "Giải trí",
+    "date": { "$date": "2024-01-18T20:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-18T20:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-18T20:05:00.000Z" }
+  },
+  {
+    "userId": "002",
+    "amount": 180000,
+    "description": "Mua thuốc và vitamin tại nhà thuốc",
+    "category": "Y tế",
+    "date": { "$date": "2024-01-19T10:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-19T10:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-19T10:35:00.000Z" }
+  },
+  {
+    "userId": "003",
+    "amount": 75000,
+    "description": "Bữa trưa văn phòng",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-15T12:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-15T12:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T12:05:00.000Z" }
+  },
+  {
+    "userId": "003",
+    "amount": 50000,
+    "description": "Xăng xe máy",
+    "category": "Giao thông",
+    "date": { "$date": "2024-01-16T08:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-16T08:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T08:05:00.000Z" }
+  },
+  {
+    "userId": "003",
+    "amount": 250000,
+    "description": "Mua balo laptop",
+    "category": "Mua sắm",
+    "date": { "$date": "2024-01-17T14:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-17T14:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T14:05:00.000Z" }
+  },
+  {
+    "userId": "003",
+    "amount": 200000,
+    "description": "Đăng ký khóa học online",
+    "category": "Giáo dục",
+    "date": { "$date": "2024-01-20T15:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-20T15:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-20T15:05:00.000Z" }
+  },
+  {
+    "userId": "004",
+    "amount": 110000,
+    "description": "Bữa tối với gia đình",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-15T18:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-15T18:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T18:35:00.000Z" }
+  },
+  {
+    "userId": "004",
+    "amount": 80000,
+    "description": "Grab về nhà",
+    "category": "Giao thông",
+    "date": { "$date": "2024-01-16T18:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-16T18:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T18:05:00.000Z" }
+  },
+  {
+    "userId": "004",
+    "amount": 380000,
+    "description": "Mua mỹ phẩm và đồ dùng cá nhân",
+    "category": "Mua sắm",
+    "date": { "$date": "2024-01-17T13:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-17T13:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T13:05:00.000Z" }
+  },
+  {
+    "userId": "004",
+    "amount": 220000,
+    "description": "Tiền internet và cáp quang",
+    "category": "Hóa đơn",
+    "date": { "$date": "2024-01-21T09:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-21T09:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-21T09:05:00.000Z" }
+  },
+  {
+    "userId": "005",
+    "amount": 60000,
+    "description": "Bữa sáng tại quán cơm tấm",
+    "category": "Ăn uống",
+    "date": { "$date": "2024-01-15T07:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-15T07:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-15T07:35:00.000Z" }
+  },
+  {
+    "userId": "005",
+    "amount": 35000,
+    "description": "Xăng xe máy",
+    "category": "Giao thông",
+    "date": { "$date": "2024-01-16T08:30:00.000Z" },
+    "createdAt": { "$date": "2024-01-16T08:35:00.000Z" },
+    "updatedAt": { "$date": "2024-01-16T08:35:00.000Z" }
+  },
+  {
+    "userId": "005",
+    "amount": 1500000,
+    "description": "Mua điện thoại mới",
+    "category": "Mua sắm",
+    "date": { "$date": "2024-01-17T10:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-17T10:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-17T10:05:00.000Z" }
+  },
+  {
+    "userId": "005",
+    "amount": 300000,
+    "description": "Tiền điện thoại tháng 1",
+    "category": "Hóa đơn",
+    "date": { "$date": "2024-01-21T11:00:00.000Z" },
+    "createdAt": { "$date": "2024-01-21T11:05:00.000Z" },
+    "updatedAt": { "$date": "2024-01-21T11:05:00.000Z" }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "mongodb-import",
+  "version": "1.0.0",
+  "description": "MongoDB import scripts for MoneyFlow",
+  "main": "generate-hashed-passwords.js",
+  "scripts": {
+    "generate-passwords": "node generate-hashed-passwords.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}
+

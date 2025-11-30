@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: moneyflow_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: moneyflow
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: moneyflow_auth
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      JWT_SECRET: your-secret-key-change-in-production
+      JWT_EXPIRES_IN: 24h
+      MONGODB_URI: mongodb://mongodb:27017/moneyflow_auth
+    depends_on:
+      - mongodb
+    volumes:
+      - ./services/auth-service:/app
+      - /app/node_modules
+
+  expense-service:
+    build: ./services/expense-service
+    container_name: moneyflow_expense
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      JWT_SECRET: your-secret-key-change-in-production
+      MONGODB_URI: mongodb://mongodb:27017/moneyflow_expenses
+    depends_on:
+      - mongodb
+    volumes:
+      - ./services/expense-service:/app
+      - /app/node_modules
+
+  user-service:
+    build: ./services/user-service
+    container_name: moneyflow_user
+    ports:
+      - "3003:3003"
+    environment:
+      PORT: 3003
+      JWT_SECRET: your-secret-key-change-in-production
+      MONGODB_URI: mongodb://mongodb:27017/moneyflow_users
+    depends_on:
+      - mongodb
+    volumes:
+      - ./services/user-service:/app
+      - /app/node_modules
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: moneyflow_gateway
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:3001
+      EXPENSE_SERVICE_URL: http://expense-service:3002
+      USER_SERVICE_URL: http://user-service:3003
+    depends_on:
+      - auth-service
+      - expense-service
+      - user-service
+    volumes:
+      - ./api-gateway:/app
+      - /app/node_modules
+
+volumes:
+  mongodb_data:
+
