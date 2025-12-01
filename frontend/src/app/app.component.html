@@ -34,6 +34,13 @@
           </svg>
           Hồ sơ
         </a>
+        <a routerLink="/settings" routerLinkActive="active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1m15.5-4.5l-4.24 4.24M8.74 15.24L4.5 19.5m15-7.5l-4.24-4.24M8.74 8.76L4.5 4.5"/>
+          </svg>
+          Cài đặt
+        </a>
         <button (click)="logout()" class="btn-logout">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -45,5 +52,59 @@
       </div>
     </div>
   </nav>
-  <router-outlet></router-outlet>
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+  <footer class="footer" *ngIf="isAuthenticated()">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>MoneyFlow</h3>
+          <p>Quản lý chi tiêu cá nhân thông minh</p>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Liên kết nhanh</h4>
+        <ul>
+          <li><a routerLink="/dashboard">Dashboard</a></li>
+          <li><a routerLink="/expenses">Chi tiêu</a></li>
+          <li><a routerLink="/profile">Hồ sơ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Thông tin</h4>
+        <ul>
+          <li><a href="#" (click)="$event.preventDefault()">Về chúng tôi</a></li>
+          <li><a href="#" (click)="$event.preventDefault()">Hỗ trợ</a></li>
+          <li><a href="#" (click)="$event.preventDefault()">Chính sách</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Kết nối</h4>
+        <div class="social-links">
+          <a href="#" (click)="$event.preventDefault()" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </a>
+          <a href="#" (click)="$event.preventDefault()" title="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} MoneyFlow. All rights reserved.</p>
+      <p class="footer-version">Version 1.0.0</p>
+    </div>
+  </footer>
 </div>

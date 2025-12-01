@@ -11,6 +11,7 @@ import { RegisterComponent } from './components/register/register.component';
 import { ExpenseListComponent } from './components/expense-list/expense-list.component';
 import { ExpenseFormComponent } from './components/expense-form/expense-form.component';
 import { ProfileComponent } from './components/profile/profile.component';
+import { SettingsComponent } from './components/settings/settings.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 
 import { AuthInterceptor } from './interceptors/auth.interceptor';
@@ -26,6 +27,7 @@ import { UserService } from './services/user.service';
     ExpenseListComponent,
     ExpenseFormComponent,
     ProfileComponent,
+    SettingsComponent,
     DashboardComponent
   ],
   imports: [
